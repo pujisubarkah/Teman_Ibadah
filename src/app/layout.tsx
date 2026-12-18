@@ -6,6 +6,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import GlobalAudioPlayer from "@/components/audio/GlobalAudioPlayer";
 import PWAInstaller from "@/components/layout/PWAInstaller";
+import CapacitorBridge from "@/components/mobile/CapacitorBridge";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -58,6 +59,7 @@ export default function RootLayout({
     <html lang="id" className={`${inter.variable} ${amiri.variable} scroll-smooth`}>
       <body className="min-h-screen flex flex-col bg-stone-50 text-slate-700 antialiased selection:bg-emerald-100 selection:text-emerald-800">
         <AudioProvider>
+          <CapacitorBridge />
           <Navbar />
           <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-8">
             {children}

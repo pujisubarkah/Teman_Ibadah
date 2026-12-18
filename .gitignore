@@ -32,6 +32,13 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
+
+# Android Play Store signing secrets (NEVER commit!)
+*.jks
+*.keystore
+android/keystore.properties
+android/local.properties
 
 # vercel
 .vercel

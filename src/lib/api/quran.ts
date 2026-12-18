@@ -50,12 +50,19 @@ export async function getSurahWithTranslation(number: number): Promise<{
   ayahs: Ayah[];
 }> {
   try {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 12000);
+
+    const fetchOptions: RequestInit & { next?: { revalidate: number } } =
+      typeof window === "undefined"
+        ? { next: { revalidate: 86400 }, signal: controller.signal }
+        : { signal: controller.signal };
+
     const res = await fetch(
       `https://api.alquran.cloud/v1/surah/${number}/editions/quran-uthmani,quran-tajweed,id.indonesian`,
-      {
-        next: { revalidate: 86400 },
-      }
+      fetchOptions
     );
+    clearTimeout(timeoutId);
 
     if (!res.ok) {
       throw new Error(`Gagal memuat surah ${number}`);

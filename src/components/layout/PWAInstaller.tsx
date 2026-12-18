@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { Capacitor } from "@capacitor/core";
 import { Download, X, Smartphone, Sparkles, Share, PlusSquare } from "lucide-react";
 
 interface BeforeInstallPromptEvent extends Event {
@@ -17,6 +18,12 @@ export default function PWAInstaller() {
   const [isStandalone, setIsStandalone] = useState(false);
 
   useEffect(() => {
+    // 0. Skip PWA prompt & Service Worker when running inside native Capacitor app
+    if (Capacitor.isNativePlatform()) {
+      setIsStandalone(true);
+      return;
+    }
+
     // 1. Register Service Worker
     if (typeof window !== "undefined" && "serviceWorker" in navigator) {
       window.addEventListener("load", () => {

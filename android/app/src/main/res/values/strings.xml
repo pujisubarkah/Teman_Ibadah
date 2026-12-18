@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Teman Ibadah</string>
+    <string name="title_activity_main">Teman Ibadah</string>
+    <string name="package_name">com.temanibadah.app</string>
+    <string name="custom_url_scheme">com.temanibadah.app</string>
+    <!-- Google Official Sample AdMob App ID (Ganti dengan App ID AdMob produksi sebelum rilis Play Store) -->
+    <string name="admob_app_id">ca-app-pub-3940256099942544~3347511713</string>
+</resources>

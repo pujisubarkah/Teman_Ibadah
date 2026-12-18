@@ -1,53 +1,46 @@
 import React from "react";
 import { notFound } from "next/navigation";
-import { getSurahWithTranslation, getAllSurahs } from "@/lib/api/quran";
-import SurahDetailClient from "./SurahDetailClient";
+import { FALLBACK_SURAHS } from "@/lib/data/surahList";
+import SurahDetailLoader from "./SurahDetailLoader";
 
 interface SurahPageProps {
   params: Promise<{ id: string }>;
 }
 
+export function generateStaticParams() {
+  return FALLBACK_SURAHS.map((surah) => ({
+    id: String(surah.number),
+  }));
+}
+
 export async function generateMetadata({ params }: SurahPageProps) {
   const { id } = await params;
   const surahNumber = parseInt(id, 10);
-  if (isNaN(surahNumber) || surahNumber < 1 || surahNumber > 114) {
-    return { title: "Surah Tidak Ditemukan — QuranTrack" };
+  const surah = FALLBACK_SURAHS.find((s) => s.number === surahNumber);
+
+  if (!surah) {
+    return { title: "Surah Tidak Ditemukan — Teman Ibadah" };
   }
 
-  try {
-    const { surah } = await getSurahWithTranslation(surahNumber);
-    return {
-      title: `Surah ${surah.englishName} (${surah.name}) — QuranTrack`,
-      description: `Baca Surah ${surah.englishName} (${surah.englishNameTranslation}) lengkap dengan audio Misyari Rasyid Al-Afasy dan terjemahan bahasa Indonesia.`,
-    };
-  } catch {
-    return { title: `Surah #${id} — QuranTrack` };
-  }
+  return {
+    title: `Surah ${surah.englishName} (${surah.name}) — Teman Ibadah`,
+    description: `Baca Surah ${surah.englishName} (${surah.englishNameTranslation}) lengkap dengan audio Misyari Rasyid Al-Afasy dan terjemahan bahasa Indonesia.`,
+  };
 }
 
 export default async function SurahPage({ params }: SurahPageProps) {
   const { id } = await params;
   const surahNumber = parseInt(id, 10);
+  const surah = FALLBACK_SURAHS.find((s) => s.number === surahNumber);
 
-  if (isNaN(surahNumber) || surahNumber < 1 || surahNumber > 114) {
+  if (!surah) {
     notFound();
   }
 
-  try {
-    const [{ surah, ayahs }, allSurahs] = await Promise.all([
-      getSurahWithTranslation(surahNumber),
-      getAllSurahs(),
-    ]);
-
-    return (
-      <SurahDetailClient
-        surah={surah}
-        ayahs={ayahs}
-        allSurahsList={allSurahs}
-      />
-    );
-  } catch (error) {
-    console.error("Error loading surah:", error);
-    notFound();
-  }
+  return (
+    <SurahDetailLoader
+      initialSurah={surah}
+      allSurahsList={FALLBACK_SURAHS}
+    />
+  );
 }

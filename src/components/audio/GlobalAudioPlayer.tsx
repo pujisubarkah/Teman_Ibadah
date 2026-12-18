@@ -54,7 +54,11 @@ export default function GlobalAudioPlayer() {
 
   return (
     <>
-      <aside aria-label="Pemutar Audio Al-Quran" className="fixed bottom-4 left-4 right-4 md:left-auto md:right-8 md:w-[500px] z-50 animate-in slide-in-from-bottom-5 duration-300">
+      <aside
+        aria-label="Pemutar Audio Al-Quran"
+        style={{ bottom: "calc(1rem + var(--admob-banner-height, 0px))" }}
+        className="fixed left-4 right-4 md:left-auto md:right-8 md:w-[500px] z-50 animate-in slide-in-from-bottom-5 duration-300"
+      >
         <div className="bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl border border-stone-200/90 overflow-hidden ring-1 ring-emerald-500/10">
           {/* Progress Bar (Clickable) */}
           <div
