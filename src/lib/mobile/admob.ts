@@ -13,6 +13,8 @@ import {
 // Google Official Android Test Banner Ad Unit ID
 const ANDROID_TEST_BANNER_ID = "ca-app-pub-3940256099942544/6300978111";
 
+// Iklan dimatikan secara default sampai NEXT_PUBLIC_ADMOB_ENABLED="true" diatur di .env.local
+const isAdMobEnabled = process.env.NEXT_PUBLIC_ADMOB_ENABLED === "true";
 const isTestingMode = process.env.NEXT_PUBLIC_ADMOB_TESTING !== "false";
 
 function getBannerAdUnitId(): string {
@@ -43,7 +45,7 @@ let sizeListenerHandle: PluginListenerHandle | null = null;
  * Safely no-ops on standard web browsers.
  */
 export async function initAdMobAndShowBanner(): Promise<void> {
-  if (!Capacitor.isNativePlatform()) {
+  if (!Capacitor.isNativePlatform() || !isAdMobEnabled) {
     return;
   }
 
